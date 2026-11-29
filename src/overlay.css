@@ -1,0 +1,55 @@
+:host {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+  color-scheme: light !important;
+}
+:host(:not(:popover-open)), [hidden] { display: none !important; }
+iframe { display: block; border: 0; position: absolute; pointer-events: auto; color-scheme: light; }
+.grip { position: absolute; width: 30px; height: 32px; pointer-events: auto; cursor: grab; touch-action: none; }
+.grip:active { cursor: grabbing; }
+.canvas, .capture { position: absolute; inset: 0; width: 100%; height: 100%; }
+.canvas { pointer-events: none; overflow: hidden; }
+.capture { pointer-events: auto; cursor: crosshair; touch-action: none; outline: none; }
+.capture[data-mode="text"] { cursor: text; }
+.capture[data-mode="move"] { cursor: default; }
+.capture[data-mode="move"][data-hit] { cursor: grab; }
+.capture[data-dragging] { cursor: grabbing !important; }
+.capture[data-mode="eraser"][data-hit] { cursor: pointer; }
+.mark-hit { opacity: 0; }
+.canvas[data-hittable] .mark-hit { pointer-events: all; stroke: transparent; stroke-width: 14px; }
+.canvas[data-hittable] [data-fixed] .ruler-label { pointer-events: painted; }
+[data-selected] > :not(.mark-hit, .ruler-label) { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #2563eb); }
+.annotation-text {
+  font: 650 17px/1.2 system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #fffe;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.ruler-label, .readout { font: 600 12px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.box { position: absolute; box-sizing: border-box; border: 1px solid #2563eb; background: #2563eb18; pointer-events: none; }
+.box[data-kind="area"], .box[data-kind="marquee"] { border-style: dashed; }
+.readout {
+  position: absolute; padding: 6px 9px; max-width: calc(100% - 12px);
+  background: #fff; color: #20232a; border: 1px solid #2563eb; border-radius: 6px;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden; pointer-events: none;
+}
+.text-editor {
+  position: absolute; z-index: 1; display: flex; gap: 4px; pointer-events: auto; padding: 4px;
+  background: #fff; color: #20232a; border: 1px solid #b8c2d0; border-radius: 8px;
+  font: 14px/1.3 system-ui, sans-serif;
+}
+.text-editor input { box-sizing: border-box; width: 174px; padding: 5px 6px; border: 1px solid #d0d5df; border-radius: 4px; font: inherit; }
+.text-editor button { color: #fff; background: #2563eb; border: 0; border-radius: 4px; padding: 0 9px; font: inherit; cursor: pointer; }

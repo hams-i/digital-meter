@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "Digital Meter",
+  "version": "1.2.2",
+  "description": "Web sayfalarını px ve cm cinsinden ölç. Çizimleri ve cetvelleri sekmeler arasında paylaş.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "file:///*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Digital Meter",
+    "default_icon": {
+      "16": "icons/meter-16.png",
+      "32": "icons/meter-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/meter-16.png",
+    "32": "icons/meter-32.png",
+    "48": "icons/meter-48.png",
+    "128": "icons/meter-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      }
+    }
+  }
+}

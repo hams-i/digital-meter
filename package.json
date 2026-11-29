@@ -1,0 +1,24 @@
+{
+  "name": "digital-meter",
+  "version": "1.2.2",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && esbuild src/content.js src/background.js --bundle --minify --target=chrome120 --loader:.css=text --outdir=dist && node -e \"require('node:fs').copyFileSync('LICENSE', 'dist/LICENSE')\""
+  },
+  "dependencies": {
+    "@heroui/react": "3.2.7",
+    "@heroui/styles": "3.2.7",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-variants": "^3.2.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.0",
+    "esbuild": "^0.27.0",
+    "tailwindcss": "^4.2.0",
+    "vite": "^7.3.0"
+  }
+}

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "@heroui/styles/base" layer(base);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+@import "@heroui/styles/components/button.css" layer(components);
+
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #20242c;
+  --accent: #2563eb;
+  --accent-foreground: #fff;
+  --focus: #2563eb;
+  --meter-border: #dce1e8;
+  --meter-muted: #535e71;
+  font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html, body { margin: 0; background: transparent; }
+html[data-embedded="true"] { scrollbar-width: thin; }
+html[data-embedded="true"] #root { display: flow-root; }
+
+.meter {
+  margin: 4px;
+  background: #fff;
+  color: #20242c;
+  border: 1px solid var(--meter-border);
+  border-radius: 10px;
+}
+.toolbar, .tool-group { display: flex; align-items: center; }
+.toolbar { flex-wrap: wrap; padding: 5px; gap: 4px; }
+.tool-group { flex-wrap: wrap; min-width: 0; gap: 2px; }
+.tool-group + .tool-group { border-inline-start: 1px solid #e6e9ee; padding-inline-start: 4px; }
+.grip-icon { display: grid; width: 25px; height: 32px; place-items: center; color: #69768b; flex: none; }
+.window-tools { margin-left: auto; }
+
+.tool.button {
+  min-width: 29px;
+  width: 29px;
+  height: 30px;
+  padding: 0;
+  border-radius: 5px;
+  color: #344052;
+  background: transparent;
+}
+.tool.button:is(:hover, [data-hovered]) { background: #f1f3f6; color: #141923; }
+.tool.button[aria-pressed="true"] { background: #eaf1ff; color: #184bb7; }
+.tool.button[data-disabled] { color: #7e8999; opacity: .56; }
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #20242c40;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.palette, .more {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 6px 8px;
+  border-top: 1px solid #e6e9ee;
+}
+.custom-color { display: flex; align-items: center; margin-inline: 3px; }
+.custom-color input { width: 24px; height: 24px; padding: 2px; cursor: pointer; }
+.quiet-button.button, .primary-button.button { min-height: 27px; height: auto; padding: 4px 7px; border-radius: 5px; font-size: 12px; }
+.quiet-button.button { color: #343e4d; background: transparent; }
+.quiet-button.button[data-hovered] { background: #f1f3f6; }
+
+.measurement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 33px;
+  padding: 2px 8px 2px 11px;
+  border-top: 1px solid #e6e9ee;
+  font-size: 12px;
+  color: var(--meter-muted);
+}
+.measure-label { max-width: 36%; flex-shrink: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.measurement output { min-width: 0; overflow-wrap: anywhere; color: #20242c; font: 600 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.measurement .tool { margin-left: auto; height: 25px; }
+.measurement .tool svg { width: 14px; height: 14px; }
+
+.calibration { display: grid; gap: 8px; padding: 6px 10px 9px; border-top: 1px solid #e6e9ee; }
+.control-heading, .calibration-actions { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.calibration-actions { justify-content: flex-end; }
+.reference { position: relative; max-width: 100%; height: 12px; border-bottom: 2px solid var(--accent); }
+.reference::before, .reference::after { position: absolute; content: ""; bottom: -2px; width: 2px; height: 10px; background: var(--accent); }
+.reference::before { left: 0; }
+.reference::after { right: 0; }
+.calibration-field { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 12px; color: var(--meter-muted); }
+.calibration-field input { width: 74px; padding: 4px 6px; border: 1px solid var(--meter-border); border-radius: 5px; color: #20242c; }
+
+.launcher { display: grid; place-items: center; width: 44px; height: 44px; margin: 5px; border: 1px solid var(--meter-border); border-radius: 9px; background: #fff; }
+.launcher .tool { width: 36px; height: 36px; }
+.unavailable { max-width: 390px; margin: 12vh auto 0; padding: 20px; }
+.unavailable h1 { margin: 9px 0; font-size: 20px; font-weight: 650; }
+.unavailable p { color: var(--meter-muted); }
